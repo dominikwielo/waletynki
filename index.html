@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zostaniesz moją Walentynką?</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f7d7e3;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 60px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+
+            min-width: 600px;
+            min-height: 400px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            position: relative;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+
+        .gif_container img {
+            width: 180px;
+            height: auto;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        #successMessage img {
+            width: 500px !important;
+            max-width: 90vw;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #000;
+            font-size: 28px;
+            font-weight: bold;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            position: static;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 50px;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            white-space: nowrap;
+        }
+
+        #yesBtn {
+            background-color: #e94d58;
+            color: white;
+            z-index: 11;
+        }
+
+        #noBtn {
+            background-color: #e0e0e0;
+            color: black;
+            z-index: 100;
+            position: relative;
+        }
+
+        .shy-text {
+            font-size: 12px;
+            color: #666;
+            font-style: italic;
+            margin-top: 20px;
+        }
+
+        #successMessage {
+            display: none;
+            text-align: center;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            top: -10vh;
+            animation: fallDown linear forwards;
+            z-index: 1;
+            opacity: 0.8;
+        }
+
+        @keyframes fallDown {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="questionScreen">
+        <div class="gif_container">
+            <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaHViZnVscnhqZ3k1dWJnOXpuNXEwNXA3MG84cHdoNjQ0ZzhkZzkxaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/25688FI5AUUVf04upZ/giphy.gif" alt="Cute Cat">
+        </div>
+
+        <h1>Zostaniesz moją Walentynką?</h1>
+
+        <div class="buttons">
+            <button class="btn" id="yesBtn" onclick="finishProposal()">Tak</button>
+            <button class="btn" id="noBtn" onclick="moveButton()">Nie</button>
+        </div>
+
+        <p class="shy-text">Przycisk "Nie" chyba się nie lubi 😉😖</p>
+    </div>
+
+    <div id="successMessage">
+        <div class="gif_container">
+            <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2QyZzZ4Zm15bjB2am16bHM4b3I4a21xNHJ4b3B6NzB5ODZ6eGZ5diZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/MDJ9IbxxvDUQM/giphy.gif" alt="Happy Cat">
+        </div>
+        <h1>Jej! Wiedziałem! ❤️</h1>
+    </div>
+</div>
+
+<audio id="clickSound" src="https://www.myinstants.com/media/sounds/mouse-clicking-1.mp3"></audio>
+
+<audio id="loveSong" loop>
+    <source src="https://www.myinstants.com/media/sounds/careless_whispers.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const noTexts = [
+        "Jesteś pewna?", "Na pewno?", "Serio?", "Naprawdę serio?",
+        "Jesteś tego w 100% pewna?", "Nie chcesz tego robić...",
+        "Będziesz żałować!", "To błąd!", "Wielki błąd!", "Ogromny błąd!",
+        "Katastrofalny błąd!", "Miej litość!", "Nie bądź taka zimna!",
+        "Masz serce z lodu?", "A co z naszymi planami?", "A nasze wnuki?",
+        "Płacze już kotek...", "I piesek też płacze...", "I chomik...",
+        "I rybki...", "Dam Ci czekoladę!", "I pizzę!", "I sushi!",
+        "I frytki!", "Kupię Ci torebkę!",
+        "Zabiorę Cię na wakacje!", "Do Japonii!","Do Chin!",
+        "Na Mount Everest!","Do Paryża!","Na Bliski Wschód!",
+        "Na Daleki Wschód!","Gdzieś Bliżej!","I Gdzieś Dalej!", "Na Koniec Świata!","I Jeszcze Dalej!",
+        "Posprzątam mieszkanie!", "Zrobię pranie!", "Będę zmywał naczynia!",
+        "Będę wynosił śmieci!", "Będę odkurzał!", "Ugotuję obiad!",
+        "Codziennie!", "Śniadanie do łóżka!", "Oddam Ci nerkę!",
+        "Obie nerki!", "Sprzedam auto!", "Nie łam mi serca ;(",
+        "Moje serce krwawi...", "Czuję fizyczny ból...", "Umieram z tęsknoty...",
+        "To nielegalne odmawiać!", "Łamiesz Konwencję Genewską!",
+        "Zadzownię na policję!", "Zadzwonię do Twojej mamy!", "Powiem babci!",
+        "Proszęęęęę!", "Błagam!", "Na kolanach błagam!", "Całuję rączki!",
+        "Już przestań klikać!", "Ten przycisk to atrapa!", "On nie działa!",
+        "Wciąż tu jesteś?", "Nie znudziło Ci się?", "Jesteś niesamowicie uparta!",
+        "Ale ja bardziej!", "Mogę tak cały dzień...", "I całą noc...",
+        "I jutro też...", "Zgódź się już!", "Nie masz wyjścia!",
+        "Wszystkie drogi prowadzą do TAK", "Opór jest daremny!",
+        "Kliknij to czerwone!", "To duże, ładne, czerwone!", "No kliknij...",
+        "Jeden mały klik...", "Dla mnie...", "Dla nas...", "Dla świata...",
+        "Kocham Cię, wiesz?", "Wiem, że Ty mnie też!", "Więc po co walczysz?",
+        "Poddaj się miłości!", "No dalej...", "Czekam...", "Będę tu stał...",
+        "Aż do skutku...", "Aż do końca świata...", "I o jeden dzień dłużej...",
+        "Foch!", "Teraz to już strzelam focha!", "Nie odzywam się...",
+        "Dobra, żartowałem", "Nadal Cię kocham", "Proszę, kliknij TAK",
+        "Zrób to dla mnie", "Będę najszczęśliwszy!", "Zostaniesz moją królową!",
+        "Księżniczko Ty moja!", "Zbuduję Ci zamek!", "Z klocków Lego!",
+        "Kupię Ci wyspę!", "No weźźźź...", "Weźźźźźźź...", "No proszę...",
+        "Ostatnia szansa (serio)", "Ostatnia szansa (naprawdę)",
+        "Ostatnia szansa (już nie żartuję)", "Dobra, wygrałaś...",
+        "Kliknij TAK i kończymy to!", "Po prostu kliknij TAK!"
+    ];
+
+    let textIndex = 0;
+
+    function playSound() {
+        const audio = document.getElementById("clickSound");
+        audio.currentTime = 0;
+        audio.volume = 0.2
+        audio.play().catch(e => console.log("Audio play blocked"));
+    }
+
+    function playMusic() {
+        const music = document.getElementById("loveSong");
+        music.volume = 0.5;
+        music.play().catch(e => console.log("Music play blocked"));
+    }
+
+    function moveButton() {
+        playSound();
+
+        const noBtn = document.getElementById("noBtn");
+        noBtn.innerText = noTexts[textIndex];
+        textIndex = (textIndex + 1) % noTexts.length;
+
+        const container = document.querySelector('.container');
+
+        const maxX = container.clientWidth - noBtn.offsetWidth - 40;
+        const maxY = container.clientHeight - noBtn.offsetHeight - 40;
+
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+
+        noBtn.style.position = 'absolute';
+        noBtn.style.left = (randomX + 20) + 'px';
+        noBtn.style.top = (randomY + 20) + 'px';
+
+
+        const yesBtn = document.getElementById("yesBtn");
+
+        let currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+        let currentPaddingTop = parseFloat(window.getComputedStyle(yesBtn).paddingTop);
+        let currentPaddingRight = parseFloat(window.getComputedStyle(yesBtn).paddingRight);
+
+        yesBtn.style.fontSize = (currentSize * 1.03) + "px";
+        yesBtn.style.padding = (currentPaddingTop * 1.03) + "px " + (currentPaddingRight * 1.03) + "px";
+    }
+
+    function finishProposal() {
+        playSound();
+        playMusic();
+
+        document.getElementById("questionScreen").classList.add("hidden");
+        document.getElementById("successMessage").style.display = "block";
+        document.getElementById("noBtn").style.display = 'none';
+        setInterval(createHeart, 100);
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        const size = Math.random() * 30 + 20 + "px";
+        heart.style.fontSize = size;
+        heart.style.animationDuration = Math.random() * 4 + 3 + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 7000);
+    }
+
+    setInterval(createHeart, 300);
+</script>
+</body>
+</html>
